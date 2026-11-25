@@ -11,7 +11,7 @@ namespace Target
         {
             OnCancelTarget();
         }
-        private void OnCancelTarget()
+        private void OnCancelTarget() // if enemy die, cancel target
         {
             CancelTargetEvent?.Invoke(this);
         }

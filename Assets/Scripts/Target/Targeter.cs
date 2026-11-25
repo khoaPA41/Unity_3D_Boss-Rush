@@ -23,7 +23,7 @@ namespace Target
 
         private void Update()
         {
-            if (CurrentTarget is not null)
+            if (CurrentTarget != null)
             {
                 targetPos = CurrentTarget.transform.position;
             }
@@ -52,7 +52,7 @@ namespace Target
             foreach (var target in targetList)
             {
                 Vector3 viewPoint = mainCamera.WorldToViewportPoint(target.transform.position);
-                Debug.Log(viewPoint);
+
                 if (viewPoint.x < 0 || viewPoint.x > 1 ||
                 viewPoint.y < 0 || viewPoint.y > 1 ||
                 viewPoint.z <= 0)
@@ -77,7 +77,7 @@ namespace Target
         public void CancelTarget()
         {
             if (CurrentTarget == null) { return; }
-            cinemachineTargetGroup.RemoveMember(CurrentTarget?.transform);
+            cinemachineTargetGroup.RemoveMember(CurrentTarget != null ? CurrentTarget.transform : null);
             CurrentTarget = null;
         }
 
