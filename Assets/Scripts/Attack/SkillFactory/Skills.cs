@@ -4,7 +4,6 @@ using System;
 using DesignPattern.EventBus;
 using DesignPattern.StateMachine.Boss.Base;
 using DesignPattern.StateMachine.Player.Base;
-using DesignPattern.StateMachine.PlayerClone.Base;
 using DesignPattern.ObjectPooling;
 using UnityEngine;
 
@@ -177,7 +176,8 @@ namespace Attack.SkillFactory
             GameObject target = null;
             if (player.Targeter.CurrentTarget != null) target = player.Targeter.CurrentTarget.gameObject;
 
-            bullet?.SetTarget(target);
+            if (bullet != null)
+                bullet.SetTarget(target);
 
             AudioManager.Instance.PlaySound(caster.GetTransform().transform, AudioManager.Instance.phantomRetreatResource);
             GameEventManager.Instance.TriggerSkillCasted(caster, SkillEffect);
@@ -222,6 +222,9 @@ namespace Attack.SkillFactory
             var getSkill = caster.GetTransform().GetComponent<SkillSpawner>();
             var manageEvent = bossStateMachine.ManageAnimationSkillEvent;
             var spawnPos = caster.GetTransform().transform.position + new Vector3(0f, 4f, 0f);
+
+            manageEvent.ClearSituationEvent();
+
             Action situationAction = null;
             situationAction = () =>
             {
@@ -229,7 +232,7 @@ namespace Attack.SkillFactory
 
                 var throwSword = getSkill.Skill.GetComponent<SwordSkill>();
                 throwSword.TargetPosition = bossStateMachine.PlayerStateMachine.transform.position;
-                throwSword.InitializeBullet();
+                throwSword.InitializeBullet(bossStateMachine);
                 bossStateMachine.Target = throwSword.transform;
                 AudioManager.Instance.PlaySound(caster.TargetCaster().transform, AudioManager.Instance.throwSwordResource);
 
@@ -292,6 +295,9 @@ namespace Attack.SkillFactory
             var bossStateMachine = caster.GetTransform().GetComponent<BossStateMachine>();
             var getSkill = caster.GetTransform().GetComponent<SkillSpawner>();
             bossStateMachine.Target = bossStateMachine.PlayerStateMachine.transform;
+            var manageEvent = bossStateMachine.ManageAnimationSkillEvent;
+
+            manageEvent.ClearSituationEvent();
 
             GameEventManager.Instance.TriggerSkillCasted(caster, SkillEffect);
 
@@ -302,9 +308,9 @@ namespace Attack.SkillFactory
                 getSkill.Skill.GetComponent<TriggerSkillForBoss>().Caster = caster;
 
                 AudioManager.Instance.PlaySound(caster.TargetCaster().transform, AudioManager.Instance.waveResource);
-                bossStateMachine.ManageAnimationSkillEvent.SituationEvent -= situationAction;
+                manageEvent.SituationEvent -= situationAction;
             };
-            bossStateMachine.ManageAnimationSkillEvent.SituationEvent += situationAction;
+            manageEvent.SituationEvent += situationAction;
         }
     }
 
@@ -332,6 +338,8 @@ namespace Attack.SkillFactory
             var bossStateMachine = caster.GetTransform().GetComponent<BossStateMachine>();
             var manageEvent = bossStateMachine.ManageAnimationSkillEvent;
             var getSkill = caster.GetTransform().GetComponent<SkillSpawner>();
+
+            manageEvent.ClearSituationEvent();
 
             Action situationAction = null;
             var castCount = 0f;
@@ -378,7 +386,7 @@ namespace Attack.SkillFactory
 
                 var skill = getSkill.Skill.GetComponent<SwordSkill>();
                 skill.TargetPosition = caster.TargetCaster().transform.position;
-                skill.InitializeBullet();
+                skill.InitializeBullet(bossStateMachine);
                 var weaponTrail = skill.GetComponent<WeaponTrail>();
                 weaponTrail.SetDamage(500);
                 AudioManager.Instance.PlaySound(caster.TargetCaster().transform, AudioManager.Instance.fireBulletResource);
@@ -402,6 +410,8 @@ namespace Attack.SkillFactory
             bossStateMachine.Target = bossStateMachine.PlayerStateMachine.transform;
             var manageEvent = bossStateMachine.ManageAnimationSkillEvent;
             var weaponHandler = bossStateMachine.GetComponent<WeaponHandler>();
+
+            manageEvent.ClearSituationEvent();
 
             Action situationAction = null;
             situationAction = () =>
@@ -431,6 +441,8 @@ namespace Attack.SkillFactory
             bossStateMachine.Target = bossStateMachine.PlayerStateMachine.transform;
             var manageEvent = bossStateMachine.ManageAnimationSkillEvent;
             var weaponHandler = bossStateMachine.GetComponent<WeaponHandler>();
+
+            manageEvent.ClearSituationEvent();
 
             Action situationAction = null;
             situationAction = () =>

@@ -1,4 +1,3 @@
-using Attack;
 using Audio;
 using Attack.SkillFactory;
 using DesignPattern.EventBus;
@@ -28,11 +27,12 @@ namespace Attack.Separate
 
         private void OnEnable()
         {
-            var container = GameObject.FindWithTag("Boss");
-            if (container == null) return;
-            _boss = container.GetComponentInChildren<BossStateMachine>(true);
+            // var container = GameObject.FindWithTag("Boss");
+            // if (container == null) return;
+            // _boss = container.GetComponentInChildren<BossStateMachine>();
 
-            _pooledObject = GetComponent<PooledObject>();
+            if (_pooledObject == null)
+                _pooledObject = GetComponent<PooledObject>();
         }
 
         private void Release()
@@ -72,8 +72,9 @@ namespace Attack.Separate
             transform.position += _currentVelocity * Time.deltaTime;
         }
 
-        public void InitializeBullet()
+        public void InitializeBullet(BossStateMachine bossStateMachine)
         {
+            _boss = bossStateMachine;
             _currentVelocity = Vector3.zero;
             _isPlayedAnotherSkill = false;
             var direction = (TargetPosition - transform.position).normalized;
