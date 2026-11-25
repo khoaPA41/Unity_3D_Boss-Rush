@@ -1,13 +1,9 @@
 using Audio;
 using Cutscene;
 using System;
-using System.Collections;
 using System.Collections.Generic;
-
 using DesignPattern.StateMachine.Player.Base;
 using DesignPattern.TreeBehavior.Brain;
-
-using TMPro;
 using UnityEngine;
 using UnityEngine.Playables;
 

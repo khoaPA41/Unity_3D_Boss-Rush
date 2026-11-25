@@ -12,7 +12,6 @@ namespace DesignPattern.StateMachine.Player.Main
         readonly int _movementYParam = Animator.StringToHash("MovementY");
         readonly int _movementParam = Animator.StringToHash("Movement");
 
-
         readonly int _swordEnterAnimationHash = Animator.StringToHash("Sword_Enter");
         readonly int _swordExitAnimationHash = Animator.StringToHash("Sword_Exit");
 

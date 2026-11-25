@@ -17,8 +17,6 @@ public class TimeScaleController : MonoBehaviour
 
     private void Awake()
     {
-        Debug.Log("Time");
-
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);

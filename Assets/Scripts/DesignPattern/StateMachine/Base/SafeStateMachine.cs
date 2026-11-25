@@ -24,17 +24,18 @@ namespace DesignPattern.StateMachine.Base
 
                 string reason = _isInEnterOrExit ? "Reentrancy" : "Double transition";
 
-                Debug.LogWarning(
-                    $"[StateMachine Warning]\n" +
-                    $"Reason: {reason}\n" +
-                    $"FrameTime: {Time.frameCount}\n" +
-                    $"Current State: {_currentStateName}\n" +
-                    $"Next State: {newStateName}\n" +
-                    $"Pending State: {pendingStateName}\n" +
-                    $"Call Stack: {StackTraceUtility.ExtractStackTrace()}"
-                    );
 
                 _pendingState = newState;
+
+                Debug.LogWarning(
+    $"[StateMachine Warning]\n" +
+    $"Reason: {reason}\n" +
+    $"FrameTime: {Time.frameCount}\n" +
+    $"Current State: {_currentStateName}\n" +
+    $"Next State: {newStateName}\n" +
+    $"Pending State: {pendingStateName}\n" +
+    $"Call Stack: {StackTraceUtility.ExtractStackTrace()}"
+    );
                 return;
             }
 

@@ -1,6 +1,5 @@
 using Audio;
 using System;
-using System.Collections;
 using DesignPattern.StateMachine.Player.Base;
 using UnityEngine;
 
@@ -47,7 +46,6 @@ namespace Attack.Status
 
         private void Awake()
         {
-            Debug.Log("Health");
             if (gameObject.tag != "Boss")
             {
                 _playerStateMachine = GetComponent<PlayerStateMachine>();
@@ -112,23 +110,6 @@ namespace Attack.Status
             OnChangeHealth?.Invoke(CurrentHealth / MaxHealth);
         }
 
-        // private IEnumerator TimeFreeHit()
-        // {
-        //     Time.timeScale = _timeFreeze;
-
-        //     yield return new WaitForSecondsRealtime(_timeToBackNormal);
-        //     Time.timeScale = 1f;
-        // }
-
-        // private IEnumerator SlowTime()
-        // {
-        //     NoDamage = true;
-        //     Time.timeScale = .5f;
-        //     _playerSFX.PlayPerfectDodgeSound();
-        //     yield return new WaitForSecondsRealtime(.8f);
-        //     Time.timeScale = 1f;
-        // }
-
         private void SlowTime()
         {
             NoDamage = true;
@@ -142,14 +123,12 @@ namespace Attack.Status
             _playerStateMachine.AfterimageEmitter3D.Play();
             NoDamage = true;
             DodgeAwardAction?.Invoke();
-            // StartCoroutine(SlowTime());
             SlowTime();
         }
 
         public void HitStop()
         {
             _timeScaleController.TimeFreeHit();
-            // StartCoroutine(TimeFreeHit());
         }
 
         public void AddHealth()
