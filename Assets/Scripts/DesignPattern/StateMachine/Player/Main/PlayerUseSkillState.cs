@@ -1,7 +1,6 @@
 using DesignPattern.StateMachine.Player.Base;
 using System;
 using System.Collections;
-using Attack;
 using Attack.SkillFactory;
 using UnityEngine;
 
@@ -106,12 +105,22 @@ namespace DesignPattern.StateMachine.Player.Main
         {
             playerStateMachine.HeadNormal.SetActive(true);
             playerStateMachine.HeadIndestructible.SetActive(false);
+            playerStateMachine.HeadInvisible.SetActive(false);
 
             playerStateMachine.ArmNormal.SetActive(true);
             playerStateMachine.ArmIndestructible.SetActive(false);
+            playerStateMachine.ArmInvisible.SetActive(false);
+
 
             playerStateMachine.TorsoNormal.SetActive(true);
             playerStateMachine.TorsoIndestructible.SetActive(false);
+            playerStateMachine.TorsoInvisible.SetActive(false);
+
+
+            playerStateMachine.ClothInvisible.SetActive(false);
+            playerStateMachine.HairInvisible.SetActive(false);
+            playerStateMachine.HarnessInvisible.SetActive(false);
+            playerStateMachine.LegInvisible.SetActive(false);
         }
 
         private void GetTheSkillActive()

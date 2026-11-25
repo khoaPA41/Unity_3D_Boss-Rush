@@ -5,11 +5,13 @@ using UnityEngine;
 
 namespace Attack.Status.Award
 {
+    [RequireComponent(typeof(Stamina))]
+    [RequireComponent(typeof(PlayerStateMachine))]
     public class DodgeAward : MonoBehaviour
     {
-        [field: SerializeField] public bool IsRecoveryStamina { get; set; }
-        [field: SerializeField] public bool IsCounterAttack { get; set; }
-        [field: SerializeField] public bool IsMovementPush { get; set; }
+        public bool IsRecoveryStamina { get; set; }
+        public bool IsCounterAttack { get; set; }
+        public bool IsMovementPush { get; set; }
 
         private PlayerStateMachine _playerStateMachine;
         private Stamina _stamina;
