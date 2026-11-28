@@ -15,7 +15,7 @@ namespace Attack
         [SerializeField] private PlayerSFX _sfx;
         [SerializeField] private bool _isEffect;
 
-        private List<GameObject> _alreadyObjectHit = new();
+        private readonly List<GameObject> _alreadyObjectHit = new();
         private BoxCollider _collider;
         private Vector3 _previousPosition;
 
@@ -27,6 +27,7 @@ namespace Attack
         private void Awake()
         {
             _collider = GetComponent<BoxCollider>();
+            _damage = _baseDamage;
         }
 
         private void OnEnable()

@@ -73421,7 +73421,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b17e6f81b4b3e364cbfd86bfe46cd2fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
-  bulletSpeed: 20
+  _pooledObject: {fileID: 4387066493968481810}
+  _bulletSpeed: 9
+  _lifeTime: 2.5
 --- !u!1 &8314988954612023226
 GameObject:
   m_ObjectHideFlags: 0
