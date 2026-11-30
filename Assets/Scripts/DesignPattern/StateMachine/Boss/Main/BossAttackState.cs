@@ -22,6 +22,7 @@ namespace DesignPattern.StateMachine.Boss.Main
 
         public override void Enter()
         {
+            _previousTime = 0f;
             _enterStateTime = Time.time;
 
             bossStateMachine.IsFinishedAttack = false;

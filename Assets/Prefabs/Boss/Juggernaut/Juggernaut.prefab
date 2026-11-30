@@ -103,6 +103,7 @@ MonoBehaviour:
   _legalOwner: {fileID: 2034142004591030147}
   _baseDamage: 0
   _sfx: {fileID: 7699322129104988067}
+  _isEffect: 0
 --- !u!1 &811978636265641828
 GameObject:
   m_ObjectHideFlags: 0
@@ -387,7 +388,7 @@ GameObject:
   - component: {fileID: 6872824705726837376}
   m_Layer: 0
   m_Name: Juggernaut
-  m_TagString: Untagged
+  m_TagString: Boss
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -449,7 +450,9 @@ MonoBehaviour:
   <DashSpeed>k__BackingField: 30
   <BossBehaviorBrain>k__BackingField: {fileID: 3102652318451405389}
   <PlayerSFX>k__BackingField: {fileID: 7699322129104988067}
-  <UltimateCombo>k__BackingField: []
+  <UltimateCombo>k__BackingField:
+    HealthThreshold: 0
+    AttackData: []
   <NormalCombo>k__BackingField:
   - HealthThreshold: 1
     Combo:
@@ -636,8 +639,6 @@ MonoBehaviour:
   <reduceHealthFollowingDuration>k__BackingField: 0.15
   <reduceHealPrevDuration>k__BackingField: 0.3
   _reduceHealth: 0
-  _timeFreeze: 0
-  _timeToBackNormal: 0
   <PlayerSFX>k__BackingField: {fileID: 7699322129104988067}
   CurrentHealth: 0
   isPerfectDodge: 0
@@ -694,7 +695,6 @@ MonoBehaviour:
   landingSource: {fileID: 8561699822912555795}
   attackSource: {fileID: 4774228690616799490}
   kickSource: {fileID: 0}
-  normalDodgeSource: {fileID: 0}
   perfectDodgeSource: {fileID: 0}
   hitSource: {fileID: 5092203091479810135}
   <HitResource>k__BackingField: {fileID: 6418180475301049370, guid: 5d5135d9b5d13f947b5815d76008efa6, type: 2}
@@ -1916,6 +1916,7 @@ MonoBehaviour:
   _legalOwner: {fileID: 2034142004591030147}
   _baseDamage: 0
   _sfx: {fileID: 7699322129104988067}
+  _isEffect: 0
 --- !u!1 &7292514636967995522
 GameObject:
   m_ObjectHideFlags: 0

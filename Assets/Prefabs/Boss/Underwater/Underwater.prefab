@@ -333,7 +333,7 @@ GameObject:
   - component: {fileID: 9210243131694924388}
   m_Layer: 0
   m_Name: Underwater
-  m_TagString: Untagged
+  m_TagString: Boss
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -395,7 +395,9 @@ MonoBehaviour:
   <DashSpeed>k__BackingField: 30
   <BossBehaviorBrain>k__BackingField: {fileID: 2743263212574653841}
   <PlayerSFX>k__BackingField: {fileID: 5036027512701539147}
-  <UltimateCombo>k__BackingField: []
+  <UltimateCombo>k__BackingField:
+    HealthThreshold: 0
+    AttackData: []
   <NormalCombo>k__BackingField:
   - HealthThreshold: 1
     Combo:
@@ -645,8 +647,6 @@ MonoBehaviour:
   <reduceHealthFollowingDuration>k__BackingField: 0.15
   <reduceHealPrevDuration>k__BackingField: 0.3
   _reduceHealth: 0
-  _timeFreeze: 0
-  _timeToBackNormal: 0
   <PlayerSFX>k__BackingField: {fileID: 5036027512701539147}
   CurrentHealth: 0
   isPerfectDodge: 0
@@ -703,7 +703,6 @@ MonoBehaviour:
   landingSource: {fileID: 4747814885624385244}
   attackSource: {fileID: 8465986039610210381}
   kickSource: {fileID: 0}
-  normalDodgeSource: {fileID: 0}
   perfectDodgeSource: {fileID: 0}
   hitSource: {fileID: 3997253364659345496}
   <HitResource>k__BackingField: {fileID: 6418180475301049370, guid: e8aa71c571b13d749919bd95da3293ed, type: 2}
@@ -2290,6 +2289,7 @@ MonoBehaviour:
   _legalOwner: {fileID: 896133026252241940}
   _baseDamage: 0
   _sfx: {fileID: 5036027512701539147}
+  _isEffect: 0
 --- !u!1 &5067299756226219076
 GameObject:
   m_ObjectHideFlags: 0
@@ -3291,6 +3291,7 @@ MonoBehaviour:
   _legalOwner: {fileID: 896133026252241940}
   _baseDamage: 0
   _sfx: {fileID: 5036027512701539147}
+  _isEffect: 0
 --- !u!1 &7444263777270884549
 GameObject:
   m_ObjectHideFlags: 0
@@ -3774,6 +3775,7 @@ MonoBehaviour:
   _legalOwner: {fileID: 896133026252241940}
   _baseDamage: 0
   _sfx: {fileID: 5036027512701539147}
+  _isEffect: 0
 --- !u!1 &8063748326844176760
 GameObject:
   m_ObjectHideFlags: 0

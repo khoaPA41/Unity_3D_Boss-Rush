@@ -111,26 +111,23 @@ namespace DesignPattern.StateMachine.Boss.Base
             CounterAttackState = new BossCounterAttackState(this);
         }
 
-        private void Start()
-        {
-            GameEventManager.Instance.OnSkillCasted += HandleSkillEvent;
-        }
-
         private void OnEnable()
         {
+            if (GameEventManager.Instance != null) GameEventManager.Instance.OnSkillCasted += HandleSkillEvent;
             Health.HitAction += EnterHitState;
             Health.DeathAction += EnterDeathState;
         }
 
         private void OnDisable()
         {
+            if (GameEventManager.Instance != null) GameEventManager.Instance.OnSkillCasted -= HandleSkillEvent;
             Health.HitAction -= EnterHitState;
             Health.DeathAction -= EnterDeathState;
         }
 
         private void OnDestroy()
         {
-            GameEventManager.Instance.OnSkillCasted -= HandleSkillEvent;
+
         }
 
 
