@@ -353,7 +353,7 @@ namespace DesignPattern.StateMachine.Player.Base
 
         public GameObject TargetCaster()
         {
-            return Targeter != null ? Targeter.CurrentTarget.gameObject : null;
+            return Targeter != null && Targeter.CurrentTarget != null ? Targeter.CurrentTarget.gameObject : null;
         }
 
         // Runtime Modifier

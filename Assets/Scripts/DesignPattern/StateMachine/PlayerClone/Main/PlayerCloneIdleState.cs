@@ -20,12 +20,15 @@ namespace DesignPattern.StateMachine.PlayerClone.Main
             cloneStateMachine.CountTime += deltaTime;
 
             if (!(cloneStateMachine.CountTime >= cloneStateMachine.TimeToStartChasing)) return;
+            if (!HasTarget()) return;
+
 
             if (IsAttackRange())
             {
                 cloneStateMachine.SwitchState(new PlayerCloneAttackState(cloneStateMachine, 0));
                 return;
             }
+
             cloneStateMachine.SwitchState(new PlayerCloneChasingState(cloneStateMachine));
         }
 

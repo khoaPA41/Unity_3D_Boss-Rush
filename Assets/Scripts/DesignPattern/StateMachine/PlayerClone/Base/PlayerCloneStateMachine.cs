@@ -37,9 +37,14 @@ namespace DesignPattern.StateMachine.PlayerClone.Base
 
         private void OnEnable()
         {
-            Target = GameObject.FindGameObjectWithTag("Boss");
-            if (Target == null) return;
+            CountTime = 0f;
             SwitchState(new PlayerCloneIdleState(this));
+        }
+
+        private void OnDisable()
+        {
+            CountTime = 0f;
+            Target = null;
         }
 
         public Vector2 InputMovement { get; set; }
@@ -52,5 +57,10 @@ namespace DesignPattern.StateMachine.PlayerClone.Base
         public bool IsUltimateAttack { get; set; }
 
         public event Action<int> SkillAction = delegate { };
+
+        public void SetTarget(GameObject target)
+        {
+            Target = target;
+        }
     }
 }

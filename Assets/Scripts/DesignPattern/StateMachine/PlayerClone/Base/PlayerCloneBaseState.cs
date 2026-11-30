@@ -26,18 +26,28 @@ namespace DesignPattern.StateMachine.PlayerClone.Base
 
         protected Vector3 DirToTarget()
         {
+            if (!HasTarget()) return Vector3.zero;
             return (cloneStateMachine.Target.transform.position - cloneStateMachine.transform.position).normalized;
         }
 
         protected void FaceTarget()
         {
-            cloneStateMachine.transform.rotation = Quaternion.LookRotation(DirToTarget());
+            var dir = DirToTarget();
+            if (dir == Vector3.zero) return;
+            cloneStateMachine.transform.rotation = Quaternion.LookRotation(dir);
         }
 
         protected bool IsAttackRange()
         {
+            if (!HasTarget()) return false;
+
             return (cloneStateMachine.Target.transform.position - cloneStateMachine.transform.position).sqrMagnitude <=
                                          cloneStateMachine.AttackRange * cloneStateMachine.AttackRange;
+        }
+
+        protected bool HasTarget()
+        {
+            return cloneStateMachine.Target != null && cloneStateMachine.Target.activeInHierarchy;
         }
     }
 }

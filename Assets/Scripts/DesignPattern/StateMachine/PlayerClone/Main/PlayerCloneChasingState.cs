@@ -18,6 +18,12 @@ namespace DesignPattern.StateMachine.PlayerClone.Main
 
         public override void Tick(float deltaTime)
         {
+            if (!HasTarget())
+            {
+                cloneStateMachine.SwitchState(new PlayerCloneIdleState(cloneStateMachine));
+                return;
+            }
+
             Move(DirToTarget() * cloneStateMachine.MovementSpeed, deltaTime);
             if (IsAttackRange())
             {

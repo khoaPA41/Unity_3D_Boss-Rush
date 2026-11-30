@@ -6,6 +6,7 @@ using DesignPattern.StateMachine.Boss.Base;
 using DesignPattern.StateMachine.Player.Base;
 using DesignPattern.ObjectPooling;
 using UnityEngine;
+using DesignPattern.StateMachine.PlayerClone.Base;
 
 namespace Attack.SkillFactory
 {
@@ -194,12 +195,18 @@ namespace Attack.SkillFactory
 
         public void Cast(ICaster caster)
         {
+            var player = caster.GetTransform().GetComponent<PlayerStateMachine>();
             var getSkill = caster.GetTransform().GetComponent<SkillSpawner>();
             caster.ConsumeMana(ManaCost);
 
             getSkill.SpawnSkill(SkillName, caster.GetTransform().transform.position);
 
             getSkill.SpawnSkill(Clone, caster.GetTransform().transform.position);
+
+            if (getSkill.Skill != null && getSkill.Skill.TryGetComponent(out PlayerCloneStateMachine clone))
+            {
+                clone.SetTarget(player.TargetCaster());
+            }
 
             AudioManager.Instance.PlaySound(caster.GetTransform().transform, AudioManager.Instance.phantomMirageResource);
 
