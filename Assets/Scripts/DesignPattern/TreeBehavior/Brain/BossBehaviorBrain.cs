@@ -40,6 +40,8 @@ namespace DesignPattern.TreeBehavior.Brain
         public event Action DeadPhaseAction;
         private bool isCallDeadPhaseAction;
 
+        public int CurrentHitThreshold { get; set; }
+
         private void Awake()
         {
             bossStateMachine = GetComponent<BossStateMachine>();
@@ -51,6 +53,7 @@ namespace DesignPattern.TreeBehavior.Brain
 
         private void OnEnable()
         {
+            ResetCounterThreshold();
             bossStateMachine.ReturnLocomotion();
         }
 
@@ -109,6 +112,15 @@ namespace DesignPattern.TreeBehavior.Brain
             if (isCallDeadPhaseAction) return;
             DeadPhaseAction?.Invoke();
             isCallDeadPhaseAction = true;
+        }
+
+        public void ResetCounterThreshold()
+        {
+            HitReceived = 0;
+
+            int minHits = Mathf.Max(1, EnduredTimes / 2);
+            int maxHits = Mathf.Max(minHits + 1, EnduredTimes + 1);
+            CurrentHitThreshold = UnityEngine.Random.Range(minHits, maxHits);
         }
     }
 }

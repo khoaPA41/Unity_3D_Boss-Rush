@@ -26,7 +26,7 @@ namespace DesignPattern.TreeBehavior.BossLeafNode
             if (bossStateMachine.IsFinishedAttack)
             {
                 bossStateMachine.IsCounterAttack = false;
-                bossBehaviorBrain.HitReceived = 0;
+                bossBehaviorBrain.ResetCounterThreshold();
                 return NodeState.Failure;
             }
 
